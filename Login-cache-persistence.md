@@ -4,6 +4,7 @@ The Xablu ADAL component contains a default implementation that will persist the
 
     CrossAdal.Current.Persistence = new AkavachePersistence();
 
+
     class AkavachePersistence : IAdalPersistence
     {
         public async Task PersistTokenCache(byte[] data)
