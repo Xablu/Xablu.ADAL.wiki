@@ -1,0 +1,1 @@
+ADAL is an abbreviation for Azure AD authentication Library
