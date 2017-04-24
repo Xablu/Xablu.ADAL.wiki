@@ -15,3 +15,10 @@ The Xablu ADAL component needs a valid configuration in order to start the login
         "https://myresource.myorg.com/"
     });
 
+Of course, this example configuration is not going to work so make sure to replace these values with the correct values for your own Azure environment.
+
+At any place in your app, you can now request the ADAL component to ensure that a valid user is logged in:
+
+    var user = await CrossAdal.Current.EnsureUserLoggedIn();
+
+This call will show the login page, allowing the user to enter and validate his credentials. If the provided login credentials are correct, the method returns an object with relevant information about the user that sucessfully logged in. If the user enters incorrect credentials, a warning message is shown inside the webview. If the user cancels the login or some other situation causes the login view to exit before a successful login, the `CrossAdal.Current.EnsureUserLoggedIn` method will throw a specific exception explaining why the login was not finished.
